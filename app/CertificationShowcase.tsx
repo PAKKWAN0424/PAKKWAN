@@ -6,27 +6,54 @@ const certificates = [
   { src: "/certifications/ce-mt510.png", title: "CE · MT510", type: "Speaker Microphone" },
   { src: "/certifications/rohs-mt811.png", title: "RoHS · MT811", type: "Speaker Microphone" },
   { src: "/certifications/ce-mt218l.png", title: "CE · MT218L", type: "Earpiece" },
+  { src: "/certifications/gallery/mt218l-ce-copy.png", title: "CE · MT218L", type: "Compliance Certificate" },
+  { src: "/certifications/gallery/mt510-ce-bill.png", title: "CE · MT510", type: "Compliance Certificate" },
+  { src: "/certifications/gallery/mt510-rohs.png", title: "RoHS · MT510", type: "Environmental Compliance" },
+  { src: "/certifications/gallery/maxton-cert-1.png", title: "Maxton Certificate 01", type: "Product Compliance" },
+  { src: "/certifications/gallery/maxton-cert-3.png", title: "Maxton Certificate 03", type: "Product Compliance" },
+  { src: "/certifications/gallery/doc-declaration.webp", title: "Declaration of Conformity", type: "DOC" },
+  { src: "/certifications/gallery/emc-certificate.webp", title: "EMC Certificate", type: "Electromagnetic Compatibility" },
+  { src: "/certifications/gallery/emc-report.webp", title: "EMC Report", type: "Test Report" },
+  { src: "/certifications/gallery/certificate-photo-1.jpg", title: "Product Certificate A", type: "Compliance Document" },
+  { src: "/certifications/gallery/certificate-photo-2.jpg", title: "Product Certificate B", type: "Compliance Document" },
+  { src: "/certifications/gallery/certificate-photo-3.jpg", title: "Product Certificate C", type: "Compliance Document" },
 ];
 
 export function CertificationShowcase() {
   const root = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
-  const [offset, setOffset] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [center, setCenter] = useState(1);
 
   useEffect(() => {
-    if (!root.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setRevealed(true);
-    }, { threshold: 0.42 });
-    observer.observe(root.current);
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!root.current) return;
+      const rect = root.current.getBoundingClientRect();
+      const start = window.innerHeight * .9;
+      const end = window.innerHeight * .22;
+      setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const ordered = certificates.map((_, index) => certificates[(index + offset) % certificates.length]);
+  const previous = (center - 1 + certificates.length) % certificates.length;
+  const next = (center + 1) % certificates.length;
+  const ordered = [certificates[previous], certificates[center], certificates[next]];
 
   return (
-    <div className={`cert-showcase ${revealed ? "is-revealed" : ""}`} ref={root}>
-      <div className="cert-scene">
+    <div className="cert-showcase" ref={root}>
+      <div className="cert-scene" style={{ transform: `rotateX(${progress * 180}deg)` }}>
         <div className="cert-face cert-overview">
           <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
           <span>SCROLL TO REVEAL CERTIFICATES</span>
@@ -38,9 +65,9 @@ export function CertificationShowcase() {
           </article>)}
         </div>
       </div>
-      <div className="cert-controls">
-        <p><span>03</span> Selected compliance documents</p>
-        <div><button type="button" aria-label="Previous certificate" onClick={() => setOffset((offset + 2) % 3)}>←</button><button type="button" aria-label="Next certificate" onClick={() => setOffset((offset + 1) % 3)}>→</button></div>
+      <div className="cert-side-controls" style={{ opacity: Math.max(0, (progress - .65) / .35), pointerEvents: progress > .72 ? "auto" : "none" }}>
+        <button type="button" aria-label="Previous certificate" onClick={() => setCenter(previous)}>←</button>
+        <button type="button" aria-label="Next certificate" onClick={() => setCenter(next)}>→</button>
       </div>
     </div>
   );
