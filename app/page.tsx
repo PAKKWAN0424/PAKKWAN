@@ -6,13 +6,6 @@ export const metadata: Metadata = {
   description: "瑞博通贸易有限公司专注对讲机整机、无线通信配件、品牌代理与研发定制。",
 };
 
-const strengths = [
-  ["01", "质量管理体系", "从原材料、半成品到成品，均经过严格测试与检验，确保产品稳定可靠。"],
-  ["02", "多品牌合作渠道", "与国内外主流无线通信品牌建立长期代理合作关系，渠道覆盖广泛。"],
-  ["03", "产品线齐全", "从对讲机整机到全系列配件，一站式满足客户的多样化采购需求。"],
-  ["04", "资质认证齐备", "拥有 CE、RoHS、IP54 / IP56 防护等级及多项合规认证。"],
-];
-
 const productImages = {
   radios: Array.from({ length: 13 }, (_, i) => `/products/radios/image${i + 1}.png`),
   headsets: Array.from({ length: 10 }, (_, i) => `/products/headsets/image${i + 1}.png`),
@@ -27,7 +20,25 @@ const businesses = [
   { tag: "ACCESSORIES", title: "Components & Support", text: "A broad accessory range covering radio housings, belt clips, programming cables, speaker microphones, DC power leads, chargers, duplexers, surge protectors, mobile antennas, adapters and mounting components.", images: productImages.accessories, label: "Radio accessories" },
 ];
 
-const brands = ["Hytera 海能达", "Motorola 摩托罗拉", "icom", "Kenwood 建伍", "Baofeng 宝峰", "MAXTON 美斯通", "YAESU", "Mag One", "BFDX 北峰", "Vertex Standard", "Kirisun 科立讯", "TYT 特易通", "QUANSHENG"];
+const brandRows = [
+  [
+    { name: "Hytera", logo: "/brands/image1.png" },
+    { name: "MAXTON", logo: "/brands/image2.jpeg" },
+    { name: "ICOM", logo: "/brands/image3.png" },
+  ],
+  [
+    { name: "WALN", logo: "/brands/image4.jpeg" },
+    { name: "QUANSHENG", logo: "/brands/image5.png" },
+    { name: "BFDX", logo: "/brands/image6.jpeg" },
+    { name: "Kirisun", logo: "/brands/image7.png" },
+  ],
+  [
+    { name: "Motorola", logo: "/brands/image8.png" },
+    { name: "Baofeng", logo: "/brands/image9.png" },
+    { name: "YAESU", logo: "/brands/image10.png" },
+    { name: "TYT", logo: "/brands/image11.png" },
+  ],
+];
 
 function ImageSlot({ label, ratio = "16:9", dark = false }: { label: string; ratio?: string; dark?: boolean }) {
   return (
@@ -47,7 +58,7 @@ export default function Home() {
           <span><b>瑞博通</b><small>RUIBOTONG TRADING</small></span>
         </a>
         <nav aria-label="主导航">
-          <a href="#about">关于我们</a><a href="#advantages">核心优势</a><a href="#business">核心业务</a><a href="#brands">合作品牌</a>
+          <a href="#about">关于我们</a><a href="#business">核心业务</a><a href="#brands">合作品牌</a>
         </nav>
         <a className="header-contact" href="#contact">联系我们 <span>↗</span></a>
       </header>
@@ -71,7 +82,7 @@ export default function Home() {
         </video>
         <div className="about-shade" aria-hidden="true" />
         <div className="about-content">
-          <div className="about-title"><p className="kicker">01 · ABOUT US</p><h2><span>20+ Years</span><br />of Focus in Wireless<br />Communications.</h2></div>
+          <div className="about-title"><h2><span>20+ Years</span><br />of Focus in Wireless<br />Communications.</h2></div>
           <div className="about-glass">
             <p className="about-label">RUIBOTONG TRADING CO., LTD.</p>
             <p className="lead">A professional manufacturer of wireless communication accessories based in Guangzhou, China.</p>
@@ -79,11 +90,6 @@ export default function Home() {
             <div className="quote"><span>“</span><p>Quality First<br /><small>The foundation of every lasting partnership.</small></p></div>
           </div>
         </div>
-      </section>
-
-      <section className="section advantages" id="advantages">
-        <div className="section-head light"><p className="kicker">02 · WHY RBT</p><h2>以可靠，建立<br />长期合作。</h2><p>稳定的产品、完整的体系与灵活的服务，是瑞博通持续成长的基础。</p></div>
-        <div className="advantage-grid">{strengths.map(([n, title, text]) => <article key={n}><span>{n}</span><div className="icon-box" aria-hidden="true">＋</div><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="section certifications">
@@ -97,8 +103,15 @@ export default function Home() {
       </section>
 
       <section className="section brands" id="brands">
-        <div className="section-title-row"><div><p className="kicker">05 · PARTNERS</p><h2>与优秀品牌，共同连接</h2></div><p>每个卡片均已预留独立 Logo 位置，后续可直接替换品牌素材。</p></div>
-        <div className="brand-grid">{brands.map((brand) => <div className="brand-card" key={brand}><span className="brand-logo-slot">LOGO</span><strong>{brand}</strong></div>)}</div>
+        <div className="section-title-row"><div><h2>Connected with<br />Leading Brands.</h2></div><p>Long-standing channel relationships across the professional wireless communication industry.</p></div>
+        <div className="brand-honeycomb" aria-label="Partner brands">
+          {brandRows.map((row, rowIndex) => <div className="brand-row" key={rowIndex}>
+            {row.map((brand) => <div className="brand-bubble" key={brand.name} tabIndex={0}>
+              <span className="brand-icon"><img src={brand.logo} alt={`${brand.name} logo`} /></span>
+              <strong>{brand.name}</strong>
+            </div>)}
+          </div>)}
+        </div>
       </section>
 
       <footer className="contact" id="contact">
