@@ -14,10 +14,10 @@ const productImages = {
 };
 
 const businesses = [
-  { tag: "RADIOS", title: "Two-Way Radio Products", text: "Our range includes KD-UV1, AR-152, RBT-777S, RBT-F8+, RBT-F9HP, RBT-8000D, RBT-888S, UV9RPLUS, BF-UV10, the BF series, UV-S9 and DSJ body-worn recording devices.", images: productImages.radios, label: "Two-way radios" },
-  { tag: "AUDIO", title: "Earpieces & Speaker Microphones", text: "Solutions for GP2000, GP360, CP040, CP185, CP200, CP200D, BF-888S, CLS1410, GP338-PLUS and universal 3.5 mm devices, including ear hooks, acoustic tubes, PTT controls and multiple connector types.", images: productImages.headsets, label: "Earpieces and microphones" },
-  { tag: "ANTENNAS", title: "Professional Antenna Products", text: "Handheld radio antennas including RH775, RH660S, RH770, PHD-771, RH771, RH-205, AL-800 and NH-31, with telescopic and flexible whip designs for different devices and operating environments.", images: productImages.antennas, label: "Radio antennas" },
-  { tag: "ACCESSORIES", title: "Components & Support", text: "A broad accessory range covering radio housings, belt clips, programming cables, speaker microphones, DC power leads, chargers, duplexers, surge protectors, mobile antennas, adapters and mounting components.", images: productImages.accessories, label: "Radio accessories" },
+  { tag: "RADIOS", title: "Two-Way Radios & Professional Devices", text: "Portable and mobile radio solutions including RBT, Baofeng, Hytera, ICOM, Motorola, YAESU and Edge-series models, plus law-enforcement recorders and vehicle communication equipment.", images: productImages.radios, label: "Two-way radios" },
+  { tag: "AUDIO", title: "Earpieces, Microphones & PTT Audio", text: "Earphones, acoustic-tube earpieces, speaker microphones, PTT controls and multi-pin audio solutions for GP2000, GP360, CP040, CP185, CP200, CP200D, BF-888S, CLS1410 and universal 3.5 mm devices.", images: productImages.headsets, label: "Earpieces and microphones" },
+  { tag: "ANTENNAS", title: "Handheld, Mobile & Vehicle Antennas", text: "Handheld antennas, telescopic whips, flexible antennas, car antennas, magnetic suckers, brackets and connectors for portable, mobile and base-station radio applications.", images: productImages.antennas, label: "Radio antennas" },
+  { tag: "ACCESSORIES", title: "More Two-Way Radio Accessories", text: "A complete accessory range including batteries, chargers, six-bay chargers, power supplies, power cables, USB programming cables, adapters, knobs, belt clips, housings, leather cases, dust covers, brackets and replacement connectors.", images: productImages.accessories, label: "Radio accessories" },
 ];
 
 const brandRows = [
@@ -99,7 +99,6 @@ export default function Home() {
       <section className="section business" id="business">
         <div className="section-title-row"><div><h2>Wireless Communication,<br />End to End.</h2></div><p>From complete radios and accessories to antennas and supporting components, we provide flexible one-stop solutions for professional communication needs.</p></div>
         <div className="business-catalog"><div><small>PRODUCT TYPE DIRECTORY</small><h3>Explore our complete product system.</h3><p>Radios, audio accessories, antennas, power products, housings, cables, adapters and supporting components.</p></div><img src="/featured/product-type-list.png" alt="RBT product type directory" /></div>
-        <div className="business-index">{businesses.map((item) => <a href={`#line-${item.tag.toLowerCase()}`} key={item.tag}><img src={item.images[0]} alt="" /><span><small>{item.tag}</small><strong>{item.title}</strong></span><b>↗</b></a>)}</div>
         <div className="business-grid">{businesses.map((item, i) => <article id={`line-${item.tag.toLowerCase()}`} key={item.title}><div className="business-image"><ProductCarousel images={item.images} label={item.label} /><span>0{i + 1}</span></div><p className="business-tag">{item.tag}</p><h3>{item.title}</h3><p>{item.text}</p><a href="#contact">Enquire about this line ↗</a></article>)}</div>
       </section>
 
