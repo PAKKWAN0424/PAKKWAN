@@ -70,7 +70,7 @@ export default function Home() {
           <p className="hero-lead">Professional wireless communication equipment and accessories.<br />R&amp;D · Manufacturing · Sales · Channel Services</p>
           <div className="hero-actions"><a className="button primary" href="#business">Explore Products</a><a className="button ghost" href="#about">About RBT</a></div>
         </div>
-        <div className="hero-visual" aria-label="RBT factory and wireless communication product portfolio"><div className="hero-product hero-product-main"><img src="/featured/factory-floor.jpg" alt="RBT wireless communication production floor" /></div><div className="hero-product hero-product-secondary"><img src="/featured/product-portfolio.png" alt="RBT two-way radio and antenna portfolio" /></div><span className="visual-note">RBT PRODUCT SYSTEM</span></div>
+        <div className="hero-visual" aria-label="RBT wireless communication product portfolio and factory"><div className="hero-product hero-product-main"><img src="/featured/product-portfolio.png" alt="RBT two-way radio and antenna portfolio" /></div><div className="hero-product hero-product-secondary"><img src="/featured/factory-floor.jpg" alt="RBT wireless communication production floor" /></div><span className="visual-note">RBT PRODUCT SYSTEM</span></div>
         <div className="hero-stats"><div><strong>20+</strong><span>Years of Experience</span></div><div><strong>11</strong><span>Partner Brands</span></div></div>
         <a className="scroll" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
