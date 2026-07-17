@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductCarousel } from "./ProductCarousel";
+import { CertificationShowcase } from "./CertificationShowcase";
 
 export const metadata: Metadata = {
   title: "瑞博通贸易有限公司｜无线通信设备与配件",
@@ -92,8 +93,8 @@ export default function Home() {
       </section>
 
       <section className="section certifications">
-        <div className="section-title-row"><div><h2>国际标准，可靠验证</h2></div><p>严格遵循行业质量与安全标准，持续完善产品合规体系。</p></div>
-        <div className="cert-grid"><div className="cert-main"><ImageSlot label="认证证书组合图 · 建议透明 PNG / 高清扫描件" ratio="16:9" /></div>{["CE", "RoHS", "IP54", "IP56"].map((x) => <div className="cert-badge" key={x}><strong>{x}</strong><small>CERTIFIED</small></div>)}</div>
+        <div className="section-title-row"><div><h2>Certified Quality,<br />Verified Reliability.</h2></div><p>Scroll into the section to reveal selected CE and RoHS compliance documents. The centre certificate stays in focus while the adjacent documents recede softly.</p></div>
+        <CertificationShowcase />
       </section>
 
       <section className="section business" id="business">
