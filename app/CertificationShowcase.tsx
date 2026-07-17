@@ -31,8 +31,8 @@ export function CertificationShowcase() {
       frame = 0;
       if (!root.current) return;
       const rect = root.current.getBoundingClientRect();
-      const start = window.innerHeight * .95;
-      const end = window.innerHeight * -.55;
+      const start = window.innerHeight * .925;
+      const end = window.innerHeight * -.165;
       setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
     };
     const onScroll = () => {
