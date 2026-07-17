@@ -53,15 +53,23 @@ export default function Home() {
           <div className="hero-actions"><a className="button primary" href="#business">探索产品</a><a className="button ghost" href="#about">了解瑞博通</a></div>
         </div>
         <div className="hero-visual"><ImageSlot dark label="Hero 产品图 / 视频背景 · 建议 1920 × 1080" ratio="16:10" /><span className="visual-note">PRODUCT VISUAL</span></div>
-        <div className="hero-stats"><div><strong>25</strong><span>年行业经验</span></div><div><strong>13+</strong><span>合作品牌</span></div><div><strong>1-STOP</strong><span>整机与配件供应</span></div></div>
+        <div className="hero-stats"><div><strong>20+</strong><span>年行业经验</span></div><div><strong>13+</strong><span>合作品牌</span></div><div><strong>1-STOP</strong><span>整机与配件供应</span></div></div>
         <a className="scroll" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
 
       <section className="section about" id="about">
-        <div className="section-head"><p className="kicker">01 · ABOUT US</p><h2>二十五年，<br />专注无线通信。</h2></div>
+        <video className="about-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="/about-background.mp4" type="video/mp4" />
+        </video>
+        <div className="about-shade" aria-hidden="true" />
         <div className="about-content">
-          <div className="about-media"><ImageSlot label="企业 / 工厂形象图 · 建议 1400 × 1000" ratio="7:5" /><span className="image-index">IMAGE 01</span></div>
-          <div className="about-copy"><p className="lead">瑞博通贸易有限公司是一家专业生产无线通讯配件的制造商，位于中国广东省广州市。</p><p>工厂集研发、生产、销售于一体，产品线覆盖对讲机整机及全系列配件。我们坚持“质量第一”的经营理念，致力于为客户提供稳定可靠的产品质量。</p><div className="quote"><span>“</span><p>Quality First<br /><small>质量是我们长期合作的起点。</small></p></div></div>
+          <div className="about-title"><p className="kicker">01 · ABOUT US</p><h2><span>20+ Years</span><br />of Focus in Wireless<br />Communications.</h2></div>
+          <div className="about-glass">
+            <p className="about-label">RUIBOTONG TRADING CO., LTD.</p>
+            <p className="lead">A professional manufacturer of wireless communication accessories based in Guangzhou, China.</p>
+            <p>With integrated R&amp;D, production and sales capabilities, our product portfolio covers two-way radios and a complete range of accessories. We put quality first to deliver stable, dependable products for long-term partnerships.</p>
+            <div className="quote"><span>“</span><p>Quality First<br /><small>The foundation of every lasting partnership.</small></p></div>
+          </div>
         </div>
       </section>
 
