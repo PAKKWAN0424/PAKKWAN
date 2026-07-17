@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProductCarousel } from "./ProductCarousel";
 
 export const metadata: Metadata = {
   title: "瑞博通贸易有限公司｜无线通信设备与配件",
@@ -12,11 +13,17 @@ const strengths = [
   ["04", "资质认证齐备", "拥有 CE、RoHS、IP54 / IP56 防护等级及多项合规认证。"],
 ];
 
+const productImages = {
+  radios: Array.from({ length: 13 }, (_, i) => `/products/radios/image${i + 1}.png`),
+  headsets: Array.from({ length: 10 }, (_, i) => `/products/headsets/image${i + 1}.png`),
+  antennas: Array.from({ length: 12 }, (_, i) => `/products/antennas/image${i + 1}.png`),
+};
+
 const businesses = [
-  ["整机", "对讲机整机产品", "自有 RBT 系列及 KD-UV1、AR-152 等代理型号。", "建议素材：RBT 系列产品组合图", "4:3"],
-  ["配件", "对讲机配件", "天线、麦克风、耳机、转接头、主板、外壳、电池与充电器。", "建议素材：全系列配件平铺图", "4:3"],
-  ["渠道", "品牌代理与渠道服务", "Hytera、Motorola、icom、Kenwood、Baofeng 等品牌渠道。", "建议素材：品牌产品或渠道展示图", "4:3"],
-  ["定制", "研发与定制", "研发、生产、销售一体，可按客户需求定制无线通信配件方案。", "建议素材：研发 / 生产现场图", "4:3"],
+  { tag: "整机", title: "对讲机整机产品", text: "覆盖 KD-UV1、AR-152、RBT-777S、RBT-F8+、RBT-F9HP、RBT-8000D、RBT-888S，以及 UV9RPLUS、BF-UV10、BF 系列、UV-S9 与 DSJ 系列执法记录设备。", images: productImages.radios, label: "对讲机" },
+  { tag: "配件", title: "耳机与麦克风配件", text: "提供 GP2000、GP360、CP040、CP185、CP200、CP200D、BF-888S、CLS1410、GP338-PLUS 及通用 3.5mm 等耳机麦克风方案，涵盖耳挂、透明空气导管、PTT 按键与多种接口。", images: productImages.headsets, label: "耳机麦克风" },
+  { tag: "天线", title: "专业天线产品", text: "手持对讲机天线系列包括 RH775、RH660S、RH770、PHD-771、RH771、RH-205、AL-800、NH-31 等型号，覆盖伸缩式与柔性鞭状结构，满足不同设备与使用场景。", images: productImages.antennas, label: "天线" },
+  { tag: "定制", title: "研发与定制", text: "研发、生产、销售一体，可按客户需求定制无线通信配件方案。", placeholder: "建议素材：研发 / 生产现场图", label: "研发定制" },
 ];
 
 const brands = ["Hytera 海能达", "Motorola 摩托罗拉", "icom", "Kenwood 建伍", "Baofeng 宝峰", "MAXTON 美斯通", "YAESU", "Mag One", "BFDX 北峰", "Vertex Standard", "Kirisun 科立讯", "TYT 特易通", "QUANSHENG"];
@@ -85,7 +92,7 @@ export default function Home() {
 
       <section className="section business" id="business">
         <div className="section-title-row"><div><p className="kicker">04 · OUR BUSINESS</p><h2>覆盖无线通信全链路</h2></div><p>从整机、配件到品牌渠道和定制研发，为客户提供灵活的一站式解决方案。</p></div>
-        <div className="business-grid">{businesses.map(([tag, title, text, label, ratio], i) => <article key={title}><div className="business-image"><ImageSlot label={label} ratio={ratio} /><span>0{i + 1}</span></div><p className="business-tag">{tag}</p><h3>{title}</h3><p>{text}</p><a href="#contact">咨询此业务 ↗</a></article>)}</div>
+        <div className="business-grid">{businesses.map((item, i) => <article key={item.title}><div className="business-image">{item.images ? <ProductCarousel images={item.images} label={item.label} /> : <ImageSlot label={item.placeholder ?? "图片素材"} ratio="4:3" />}<span>0{i + 1}</span></div><p className="business-tag">{item.tag}</p><h3>{item.title}</h3><p>{item.text}</p><a href="#contact">咨询此业务 ↗</a></article>)}</div>
       </section>
 
       <section className="section brands" id="brands">
