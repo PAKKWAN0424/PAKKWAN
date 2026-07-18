@@ -3,6 +3,7 @@ import { ProductCarousel } from "./ProductCarousel";
 import { CertificationShowcase } from "./CertificationShowcase";
 import { MotionDirector } from "./MotionDirector";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
+import { ViewportVideo } from "./ViewportVideo";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
@@ -79,14 +80,12 @@ export default function Home() {
           <p className="hero-lead"><L en={<>Professional wireless communication equipment and accessories.<br />R&amp;D · Manufacturing · Sales · Channel Services</>} zh={<>专业无线通信设备与配件制造商<br />研发 · 生产 · 销售 · 渠道服务</>} /></p>
           <div className="hero-actions"><a className="button primary" href="#business"><L en="Explore Products" zh="探索产品" /></a><a className="button ghost" href="#about"><L en="About RBT" zh="关于瑞博通" /></a></div>
         </div>
-        <div className="hero-visual" aria-label="RBT wireless communication product portfolio and factory"><div className="hero-product hero-product-main"><img src="/featured/product-portfolio.png" alt="RBT two-way radio and antenna portfolio" /></div><div className="hero-product hero-product-secondary"><img src="/featured/factory-floor.jpg" alt="RBT wireless communication production floor" /></div><span className="visual-note">RBT PRODUCT SYSTEM</span></div>
+        <div className="hero-visual" aria-label="RBT wireless communication product portfolio and factory"><div className="hero-product hero-product-main"><img src="/featured/product-portfolio.avif" alt="RBT two-way radio and antenna portfolio" fetchPriority="high" decoding="async" /></div><div className="hero-product hero-product-secondary"><img src="/featured/factory-floor.avif" alt="RBT wireless communication production floor" decoding="async" /></div><span className="visual-note">RBT PRODUCT SYSTEM</span></div>
         <a className="scroll" href="#about"><L en="SCROLL TO EXPLORE" zh="向下探索" /> <span>↓</span></a>
       </section>
 
       <section className="section about" id="about">
-        <video className="about-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src="/about-background.mp4" type="video/mp4" />
-        </video>
+        <ViewportVideo className="about-video" src="/about-background.mp4" poster="/featured/factory-floor.avif" />
         <div className="about-shade" aria-hidden="true" />
         <div className="about-content">
           <div className="about-title"><h2><L en={<><span className="accent">20+ Years</span><br />of Focus in Wireless<br />Communications.</>} zh={<>20+ 年<br />专注无线<br />通信领域。</>} /></h2></div>
@@ -115,7 +114,7 @@ export default function Home() {
         <div className="brand-honeycomb" aria-label="Partner brands">
           {brandRows.map((row, rowIndex) => <div className="brand-row" key={rowIndex}>
             {row.map((brand) => <div className="brand-bubble" key={brand.name} tabIndex={0}>
-              <span className="brand-icon"><img src={brand.logo} alt={`${brand.name} logo`} /></span>
+              <span className="brand-icon"><img src={brand.logo} alt={`${brand.name} logo`} loading="lazy" decoding="async" /></span>
               <strong>{brand.name}</strong>
             </div>)}
           </div>)}
@@ -123,7 +122,7 @@ export default function Home() {
       </section>
 
       <section className="contact home-contact" id="contact">
-        <div className="contact-brand"><span className="footer-logo-wrap"><img src="/rbt-logo.png" alt="RBT Ruibotong company logo" /></span><p><L en="Wireless Communication Equipment & Accessories" zh="无线通信设备与配件" /></p></div>
+        <div className="contact-brand"><span className="footer-logo-wrap"><img src="/rbt-logo.avif" alt="RBT Ruibotong company logo" loading="lazy" decoding="async" /></span><p><L en="Wireless Communication Equipment & Accessories" zh="无线通信设备与配件" /></p></div>
         <div className="contact-grid">
           <div className="contact-card"><span className="contact-icon" aria-hidden="true">✉</span><h3><L en="Email" zh="邮箱" /></h3><a href="mailto:rbtradio@outlook.com">rbtradio@outlook.com</a></div>
           <div className="contact-card"><span className="contact-icon" aria-hidden="true">⌖</span><h3><L en="Address" zh="地址" /></h3><p><L en="Xingzhiguang Electronics City, Dashatou 3rd Road, Yuexiu District, Guangzhou, Guangdong, China" zh="中国广东省广州市越秀区大沙头三马路兴之光电器城" /></p></div>

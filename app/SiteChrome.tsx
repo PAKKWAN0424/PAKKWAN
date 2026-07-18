@@ -17,7 +17,7 @@ const links = [
 export function SiteHeader({ active = "HOME" }: { active?: string }) {
   return <header className="site-header site-header-pages">
     <Link className="brand" href="/" aria-label="瑞博通首页">
-      <span className="brand-logo-wrap"><img className="brand-logo" src="/rbt-logo.png" alt="RBT 瑞博通" /></span>
+      <span className="brand-logo-wrap"><img className="brand-logo" src="/rbt-logo.avif" alt="RBT 瑞博通" decoding="async" /></span>
       <span><b>瑞博通</b><small>RUIBOTONG TRADING</small></span>
     </Link>
     <nav className="main-nav" aria-label="Primary navigation">
@@ -30,7 +30,7 @@ export function SiteHeader({ active = "HOME" }: { active?: string }) {
 export function SiteFooter() {
   return <footer className="site-footer-dark">
     <div className="footer-company">
-      <img src="/rbt-logo.png" alt="RBT Ruibotong" />
+      <img src="/rbt-logo.avif" alt="RBT Ruibotong" loading="lazy" decoding="async" />
       <p><L en="Ruibotong Trading supplies professional two-way radios and wireless communication accessories from Guangzhou, China." zh="瑞博通贸易位于中国广州，专注对讲机整机及无线通信配件的生产、供应与配套服务。" /></p>
       <span>RBT · WIRELESS COMMUNICATION</span>
     </div>

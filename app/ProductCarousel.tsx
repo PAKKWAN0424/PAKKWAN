@@ -1,24 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export function ProductCarousel({ images, label }: { images: string[]; label: string }) {
+  const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
   const total = images.length + 1;
 
   useEffect(() => {
-    if (paused || total < 2) return;
+    const element = root.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "180px 0px", threshold: .01 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || !pageVisible || total < 2) return;
     const timer = window.setInterval(() => setActive((value) => (value + 1) % total), 3200);
     return () => window.clearInterval(timer);
-  }, [paused, total]);
+  }, [inView, pageVisible, paused, total]);
+
+  const visibleImageIndexes = useMemo(() => {
+    const normalize = (value: number) => (value + total) % total;
+    return Array.from(new Set([normalize(active - 1), active, normalize(active + 1)]))
+      .filter((index) => index < images.length);
+  }, [active, images.length, total]);
 
   const move = (direction: number) => setActive((value) => (value + direction + total) % total);
 
   return (
-    <div className="product-carousel" aria-label={`${label}产品图片画廊`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div ref={root} className="product-carousel" aria-label={`${label}产品图片画廊`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="carousel-stage">
-        {images.map((src, index) => <img key={src} className={index === active ? "active" : ""} src={src} alt={`${label}产品素材 ${index + 1}`} loading={index === 0 ? "eager" : "lazy"} />)}
+        {visibleImageIndexes.map((index) => <img key={images[index]} className={index === active ? "active" : ""} src={images[index]} alt={`${label}产品素材 ${index + 1}`} loading="lazy" decoding="async" aria-hidden={index !== active} />)}
         <div className={`carousel-more ${active === images.length ? "active" : ""}`}>
           <span>RBT PRODUCT COLLECTION</span>
           <strong>Explore More<br />Products</strong>

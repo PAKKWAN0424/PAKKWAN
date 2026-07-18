@@ -12,6 +12,8 @@ export function MotionDirector() {
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const media = gsap.matchMedia();
     const context = gsap.context(() => {
       const opening = gsap.timeline({ defaults: { ease: "power4.inOut" } });
       opening
@@ -26,12 +28,18 @@ export function MotionDirector() {
         .fromTo(".hero-title-line", { yPercent: 118, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.15, stagger: .16, ease: "expo.out" }, "-=.7")
         .fromTo(".hero-lead", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: "power3.out" }, "-=.72")
         .fromTo(".hero-actions > *", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .75, stagger: .11, ease: "power3.out" }, "-=.62")
-        .fromTo(".hero-product", { clipPath: "inset(100% 0 0 0)", scale: 1.08 }, { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.4, stagger: .16, ease: "expo.inOut" }, "-=1.15")
-        .fromTo(".hero-stats > div", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: .75, stagger: .12, ease: "power3.out" }, "-=.65");
+        .fromTo(".hero-product", { clipPath: "inset(100% 0 0 0)", scale: 1.08 }, { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.4, stagger: .16, ease: "expo.inOut" }, "-=1.15");
 
-      gsap.to(".hero-product-main img", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.4 } });
-      gsap.to(".hero-product-secondary img", { yPercent: -8, scale: 1.04, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.6 } });
-      gsap.to(".about-video", { scale: 1.09, yPercent: 5, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: 1.5 } });
+      media.add("(min-width: 901px)", () => {
+        const heroParallax = gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.35 } });
+        heroParallax
+          .to(".hero-product-main img", { yPercent: 9, ease: "none" }, 0)
+          .to(".hero-product-secondary img", { yPercent: -7, scale: 1.035, ease: "none" }, 0);
+
+        if (document.querySelector(".about-video")) {
+          gsap.to(".about-video", { scale: 1.06, yPercent: 3, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: 1.35 } });
+        }
+      });
 
       gsap.utils.toArray<HTMLElement>(".section:not(.about), .about, .contact").forEach((section) => {
         const heading = section.querySelector("h2");
@@ -48,8 +56,11 @@ export function MotionDirector() {
       gsap.fromTo(".contact-form-wrap", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: "power4.out", scrollTrigger: { trigger: ".contact-form-wrap", start: "top 82%", once: true } });
     });
 
-    return () => context.revert();
+    return () => {
+      media.revert();
+      context.revert();
+    };
   }, []);
 
-  return <div ref={root} className="motion-director" aria-hidden="true"><div className="opening-sequence"><div className="opening-panel opening-panel-a" /><div className="opening-panel opening-panel-b" /><div className="opening-mark"><img src="/rbt-logo.png" alt="" /><span className="opening-rule" /></div></div></div>;
+  return <div ref={root} className="motion-director" aria-hidden="true"><div className="opening-sequence"><div className="opening-panel opening-panel-a" /><div className="opening-panel opening-panel-b" /><div className="opening-mark"><img src="/rbt-logo.avif" alt="" decoding="async" /><span className="opening-rule" /></div></div></div>;
 }

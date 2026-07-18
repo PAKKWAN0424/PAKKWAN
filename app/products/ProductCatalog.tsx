@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { catalogProducts, productCategories, type CatalogProduct } from "./catalog-data";
 
 const PAGE_SIZE = 24;
-const fallbackImage = "/rbt-logo.png";
+const fallbackImage = "/rbt-logo.avif";
 
 function useInterfaceLanguage() {
   const [language, setLanguage] = useState<"en" | "zh">("en");
@@ -140,7 +140,7 @@ export function ProductCatalog() {
             >
               <button type="button" className="catalog-product-card" onClick={() => openProduct(product)} aria-label={`${language === "zh" ? "查看" : "View"} ${product.name}`}>
                 <figure>
-                  <img src={product.images[0] || fallbackImage} alt={product.name} loading={index < 8 ? "eager" : "lazy"} />
+                  <img src={product.images[0] || fallbackImage} alt={product.name} loading={index < 4 ? "eager" : "lazy"} decoding="async" fetchPriority={index < 4 ? "high" : "low"} />
                   <span>{String(catalogProducts.indexOf(product) + 1).padStart(3, "0")}</span>
                 </figure>
                 <div className="catalog-card-copy">

@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const certificates = [
-  { src: "/certifications/ce-mt510.png", title: "CE · MT510", type: "Speaker Microphone" },
-  { src: "/certifications/gallery/mt510-ce-bill.png", title: "CE · MT510", type: "Compliance Certificate" },
-  { src: "/certifications/ce-mt218l.png", title: "CE · MT218L", type: "Earpiece" },
-  { src: "/certifications/gallery/mt218l-ce-copy.png", title: "CE · MT218L", type: "Compliance Certificate" },
-  { src: "/certifications/gallery/maxton-cert-1.png", title: "Maxton Certificate 01", type: "Product Compliance" },
-  { src: "/certifications/gallery/maxton-cert-3.png", title: "Maxton Certificate 03", type: "Product Compliance" },
-  { src: "/certifications/rohs-mt811.png", title: "RoHS · MT811", type: "Speaker Microphone" },
-  { src: "/certifications/gallery/mt510-rohs.png", title: "RoHS · MT510", type: "Environmental Compliance" },
+  { src: "/certifications/ce-mt510.avif", title: "CE · MT510", type: "Speaker Microphone" },
+  { src: "/certifications/gallery/mt510-ce-bill.avif", title: "CE · MT510", type: "Compliance Certificate" },
+  { src: "/certifications/ce-mt218l.avif", title: "CE · MT218L", type: "Earpiece" },
+  { src: "/certifications/gallery/mt218l-ce-copy.avif", title: "CE · MT218L", type: "Compliance Certificate" },
+  { src: "/certifications/gallery/maxton-cert-1.avif", title: "Maxton Certificate 01", type: "Product Compliance" },
+  { src: "/certifications/gallery/maxton-cert-3.avif", title: "Maxton Certificate 03", type: "Product Compliance" },
+  { src: "/certifications/rohs-mt811.avif", title: "RoHS · MT811", type: "Speaker Microphone" },
+  { src: "/certifications/gallery/mt510-rohs.avif", title: "RoHS · MT510", type: "Environmental Compliance" },
   { src: "/certifications/gallery/emc-certificate.webp", title: "EMC Certificate", type: "Electromagnetic Compatibility" },
   { src: "/certifications/gallery/emc-report.webp", title: "EMC Report", type: "Test Report" },
   { src: "/certifications/gallery/doc-declaration.webp", title: "Declaration of Conformity", type: "DOC" },
@@ -24,14 +24,17 @@ export function CertificationShowcase() {
   const [progress, setProgress] = useState(0);
   const [center, setCenter] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
 
   useEffect(() => {
     if (!root.current) return;
     let timer = 0;
     const observer = new IntersectionObserver(([entry]) => {
       window.clearTimeout(timer);
-      if (entry.isIntersecting) timer = window.setTimeout(() => setProgress(1), 1100);
-    }, { threshold: .52 });
+      setInView(entry.isIntersecting);
+      if (entry.isIntersecting && entry.intersectionRatio >= .36) timer = window.setTimeout(() => setProgress(1), 1100);
+    }, { threshold: [0, .12, .36, .52] });
     observer.observe(root.current);
     return () => {
       window.clearTimeout(timer);
@@ -40,12 +43,19 @@ export function CertificationShowcase() {
   }, []);
 
   useEffect(() => {
-    if (progress < .98 || paused) return;
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (progress < .98 || paused || !inView || !pageVisible) return;
     const timer = window.setInterval(() => {
       setCenter((current) => (current + 1) % certificates.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [progress, paused]);
+  }, [inView, pageVisible, progress, paused]);
 
   const previous = (center - 1 + certificates.length) % certificates.length;
   const next = (center + 1) % certificates.length;
@@ -56,12 +66,12 @@ export function CertificationShowcase() {
       <div className={`cert-showcase${progress === 1 ? " is-revealed" : ""}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="cert-scene">
         <div className="cert-face cert-overview">
-          <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
+          {inView && <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" decoding="async" />}
           <span className="cert-overview-label"><span data-lang-en>RBT QUALITY MANAGEMENT SYSTEM</span><span data-lang-zh>瑞博通质量管理体系</span></span>
         </div>
         <div className="cert-face cert-trio" aria-live="polite">
-          {ordered.map((cert, index) => <article className={`cert-card cert-card-${index + 1}`} key={cert.src}>
-            <img src={cert.src} alt={`${cert.title} certificate`} />
+          {inView && ordered.map((cert, index) => <article className={`cert-card cert-card-${index + 1}`} key={cert.src}>
+            <img src={cert.src} alt={`${cert.title} certificate`} decoding="async" />
             <div><small>{cert.type}</small><strong>{cert.title}</strong></div>
           </article>)}
         </div>
