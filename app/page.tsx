@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProductCarousel } from "./ProductCarousel";
 import { CertificationShowcase } from "./CertificationShowcase";
 import { MotionDirector } from "./MotionDirector";
-import { LanguageToggle } from "./LanguageToggle";
+import { SiteHeader, SiteFooter } from "./SiteChrome";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
@@ -70,16 +70,7 @@ export default function Home() {
   return (
     <main>
       <MotionDirector />
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="瑞博通首页">
-          <span className="brand-logo-wrap"><img className="brand-logo" src="/rbt-logo.png" alt="RBT 瑞博通" /></span>
-          <span><b>瑞博通</b><small>RUIBOTONG TRADING</small></span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#about"><L en="About" zh="关于我们" /></a><a href="#business"><L en="Business" zh="核心业务" /></a><a href="#brands"><L en="Brands" zh="合作品牌" /></a>
-        </nav>
-        <div className="header-actions"><LanguageToggle /><a className="header-contact" href="#contact"><L en="Contact Us" zh="联系我们" /> <span>↗</span></a></div>
-      </header>
+      <SiteHeader active="HOME" />
 
       <section className="hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
@@ -131,7 +122,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="contact" id="contact">
+      <section className="contact home-contact" id="contact">
         <div className="contact-brand"><span className="footer-logo-wrap"><img src="/rbt-logo.png" alt="RBT Ruibotong company logo" /></span><p><L en="Wireless Communication Equipment & Accessories" zh="无线通信设备与配件" /></p></div>
         <div className="contact-grid">
           <div className="contact-card"><span className="contact-icon" aria-hidden="true">✉</span><h3><L en="Email" zh="邮箱" /></h3><a href="mailto:rbtradio@outlook.com">rbtradio@outlook.com</a></div>
@@ -150,7 +141,8 @@ export default function Home() {
           </form>
         </div>
         <div className="contact-bottom"><span>© 2026 RUIBOTONG TRADING CO., LTD.</span><span>www.rbtradio.com</span><a href="#top"><L en="BACK TO TOP ↑" zh="返回顶部 ↑" /></a></div>
-      </footer>
+      </section>
+      <SiteFooter />
     </main>
   );
 }
