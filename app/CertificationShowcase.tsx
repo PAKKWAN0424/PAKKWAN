@@ -31,12 +31,12 @@ export function CertificationShowcase() {
       frame = 0;
       if (!root.current) return;
       const rect = root.current.getBoundingClientRect();
-      // Complete the turn while the showcase is still comfortably visible.
-      // Using a negative end point made the user scroll past the panel before
-      // the reverse face could settle at 180 degrees.
-      const start = window.innerHeight * .05;
-      const end = window.innerHeight * -.45;
-      setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
+      // Trigger a complete transition instead of binding every degree to the
+      // scrollbar. This prevents the 3D scene from being left edge-on at 90°.
+      setProgress((current) => {
+        const trigger = window.innerHeight * (current === 1 ? .22 : .08);
+        return rect.top <= trigger ? 1 : 0;
+      });
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -65,8 +65,8 @@ export function CertificationShowcase() {
 
   return (
     <div className="cert-reveal-track" ref={root}>
-      <div className="cert-showcase" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div className="cert-scene" style={{ transform: `rotateX(${progress * 180}deg)` }}>
+      <div className={`cert-showcase${progress === 1 ? " is-revealed" : ""}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="cert-scene">
         <div className="cert-face cert-overview">
           <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
           <span>SCROLL TO REVEAL CERTIFICATES</span>
