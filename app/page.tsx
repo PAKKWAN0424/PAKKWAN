@@ -89,7 +89,6 @@ export default function Home() {
           <div className="hero-actions"><a className="button primary" href="#business"><L en="Explore Products" zh="探索产品" /></a><a className="button ghost" href="#about"><L en="About RBT" zh="关于瑞博通" /></a></div>
         </div>
         <div className="hero-visual" aria-label="RBT wireless communication product portfolio and factory"><div className="hero-product hero-product-main"><img src="/featured/product-portfolio.png" alt="RBT two-way radio and antenna portfolio" /></div><div className="hero-product hero-product-secondary"><img src="/featured/factory-floor.jpg" alt="RBT wireless communication production floor" /></div><span className="visual-note">RBT PRODUCT SYSTEM</span></div>
-        <div className="hero-stats"><div><strong>20+</strong><span><L en="Years of Experience" zh="年行业经验" /></span></div><div><strong>11</strong><span><L en="Partner Brands" zh="合作品牌" /></span></div></div>
         <a className="scroll" href="#about"><L en="SCROLL TO EXPLORE" zh="向下探索" /> <span>↓</span></a>
       </section>
 
@@ -99,18 +98,18 @@ export default function Home() {
         </video>
         <div className="about-shade" aria-hidden="true" />
         <div className="about-content">
-          <div className="about-title"><h2><L en={<><span>20+ Years</span><br />of Focus in Wireless<br />Communications.</>} zh={<><span>20+ 年</span><br />专注无线<br />通信领域。</>} /></h2></div>
+          <div className="about-title"><h2><L en={<><span className="accent">20+ Years</span><br />of Focus in Wireless<br />Communications.</>} zh={<>20+ 年<br />专注无线<br />通信领域。</>} /></h2></div>
           <div className="about-glass">
             <p className="about-label">RUIBOTONG TRADING CO., LTD.</p>
-            <p className="lead"><L en="A professional manufacturer of wireless communication accessories based in Guangzhou, China." zh="扎根中国广州的专业无线通信设备与配件制造商。" /></p>
-            <p><L en="With integrated R&D, production and sales capabilities, our product portfolio covers two-way radios and a complete range of accessories. We put quality first to deliver stable, dependable products for long-term partnerships." zh="集研发、生产与销售于一体，产品覆盖对讲机整机及完整配件体系。我们坚持质量优先，为长期合作伙伴提供稳定、可靠的产品。" /></p>
-            <div className="quote"><span>“</span><p><L en={<>Quality First<br /><small>The foundation of every lasting partnership.</small></>} zh={<>质量优先<br /><small>每一段长久合作的坚实基础。</small></>} /></p></div>
+            <p className="lead"><L en="Based in Guangzhou, RBT has worked with two-way radios and wireless communication accessories for more than 20 years." zh="瑞博通位于广州，二十多年来一直从事对讲机及无线通信配件的生产与销售。" /></p>
+            <p><L en="Our range includes complete radios, earpieces, microphones, antennas, batteries, chargers, cables and replacement parts. We focus on consistent quality, dependable delivery and straightforward communication, with matching and custom solutions available when required." zh="产品包括对讲机整机、耳机麦克风、天线、电池、充电器、线材及其他配件。我们重视产品稳定性、交期和沟通效率，也可根据客户需求提供配套及定制服务。" /></p>
+            <div className="quote"><span>“</span><p><L en={<>Built to Work. Made to Last.<br /><small>Reliable products and responsive service.</small></>} zh={<>把产品做好，把合作做久。<br /><small>稳定供货，及时响应。</small></>} /></p></div>
           </div>
         </div>
       </section>
 
       <section className="section certifications">
-        <div className="section-title-row"><div><h2><L en={<>Certified Quality,<br />Verified Reliability.</>} zh={<>国际标准，<br />可靠验证。</>} /></h2></div><p><L en="Selected CE, RoHS and compliance documents are presented with the centre certificate in focus." zh="精选展示 CE、RoHS 与产品合规证书，中心证书清晰聚焦，两侧资料柔和退后。" /></p></div>
+        <div className="section-title-row certification-heading"><div><h2><L en="Our Certifications." zh="我们的资质" /></h2></div></div>
         <CertificationShowcase />
       </section>
 
@@ -133,10 +132,24 @@ export default function Home() {
       </section>
 
       <footer className="contact" id="contact">
-        <div className="contact-top"><div><span className="footer-logo-wrap"><img src="/rbt-logo.png" alt="RBT Ruibotong company logo" /></span></div><p><L en={<>Wireless Communication Equipment &amp; Accessories<br />Manufacturing · Trading · Custom Solutions</>} zh={<>无线通信设备与配件<br />制造 · 贸易 · 定制方案</>} /></p></div>
-        <h2><L en={<>Let&apos;s Build a<br />Reliable Connection</>} zh={<>期待与您<br />建立可靠连接</>} /><span>.</span></h2>
-        <div className="contact-grid"><div><small><L en="PHONE" zh="电话" /></small><a href="tel:+8613822186571">+86 138 2218 6571</a></div><div><small><L en="EMAIL" zh="邮箱" /></small><a href="mailto:rbtradio@outlook.com">rbtradio@outlook.com</a></div><div><small><L en="WEBSITE" zh="网站" /></small><a href="https://www.rbtradio.com">www.rbtradio.com</a></div><div><small><L en="ADDRESS" zh="地址" /></small><p><L en={<>Xingzhiguang Electronics City, Dashatou 3rd Road,<br />Yuexiu District, Guangzhou, Guangdong, China</>} zh={<>中国广东省广州市越秀区<br />大沙头三马路兴之光电器城</>} /></p></div></div>
-        <div className="contact-bottom"><span>© 2026 RUIBOTONG TRADING CO., LTD.</span><span>RBT / 桦通电子</span><a href="#top"><L en="BACK TO TOP ↑" zh="返回顶部 ↑" /></a></div>
+        <div className="contact-brand"><span className="footer-logo-wrap"><img src="/rbt-logo.png" alt="RBT Ruibotong company logo" /></span><p><L en="Wireless Communication Equipment & Accessories" zh="无线通信设备与配件" /></p></div>
+        <div className="contact-grid">
+          <div className="contact-card"><span className="contact-icon" aria-hidden="true">✉</span><h3><L en="Email" zh="邮箱" /></h3><a href="mailto:rbtradio@outlook.com">rbtradio@outlook.com</a></div>
+          <div className="contact-card"><span className="contact-icon" aria-hidden="true">⌖</span><h3><L en="Address" zh="地址" /></h3><p><L en="Xingzhiguang Electronics City, Dashatou 3rd Road, Yuexiu District, Guangzhou, Guangdong, China" zh="中国广东省广州市越秀区大沙头三马路兴之光电器城" /></p></div>
+          <div className="contact-card"><span className="contact-icon" aria-hidden="true">☎</span><h3><L en="Phone" zh="电话" /></h3><a href="tel:+8613822186571">+86 138 2218 6571</a></div>
+        </div>
+        <div className="contact-form-wrap">
+          <div className="contact-form-title"><small>RBT / RUIBOTONG</small><h2><L en="Contact Us" zh="联系我们" /></h2><p><L en="Tell us what products or solutions you need. We will get back to you as soon as possible." zh="请告诉我们您需要的产品或方案，我们会尽快与您联系。" /></p></div>
+          <form className="contact-form" action="mailto:rbtradio@outlook.com" method="post" encType="text/plain">
+            <label><span><L en="Company Name" zh="公司名称" /></span><input type="text" name="company" autoComplete="organization" /></label>
+            <label><span>* <L en="Email" zh="邮箱" /></span><input type="email" name="email" autoComplete="email" required /></label>
+            <label><span>* <L en="Phone" zh="电话" /></span><input type="tel" name="phone" autoComplete="tel" required /></label>
+            <label><span><L en="Website" zh="网站" /></span><input type="url" name="website" autoComplete="url" /></label>
+            <label className="message-field"><span>* <L en="Message" zh="留言内容" /></span><textarea name="message" rows={6} required /></label>
+            <button type="submit"><L en="Send Inquiry ↗" zh="发送咨询 ↗" /></button>
+          </form>
+        </div>
+        <div className="contact-bottom"><span>© 2026 RUIBOTONG TRADING CO., LTD.</span><span>www.rbtradio.com</span><a href="#top"><L en="BACK TO TOP ↑" zh="返回顶部 ↑" /></a></div>
       </footer>
     </main>
   );

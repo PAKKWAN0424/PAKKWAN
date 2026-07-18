@@ -45,6 +45,7 @@ export function MotionDirector() {
       gsap.fromTo(".business-grid article", { y: 110, rotateX: 8, opacity: 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 1.1, stagger: .16, ease: "power4.out", scrollTrigger: { trigger: ".business-grid", start: "top 78%", once: true } });
       gsap.fromTo(".brand-bubble", { scale: .35, opacity: 0, y: 70 }, { scale: 1, opacity: 1, y: 0, duration: 1.05, stagger: { each: .065, from: "center" }, ease: "expo.out", scrollTrigger: { trigger: ".brand-honeycomb", start: "top 78%", once: true } });
       gsap.fromTo(".contact-grid > div", { y: 80, clipPath: "inset(100% 0 0 0 round 22px)" }, { y: 0, clipPath: "inset(0% 0 0 0 round 22px)", duration: 1.05, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".contact-grid", start: "top 84%", once: true } });
+      gsap.fromTo(".contact-form-wrap", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: "power4.out", scrollTrigger: { trigger: ".contact-form-wrap", start: "top 82%", once: true } });
     });
 
     return () => context.revert();
