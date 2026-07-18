@@ -1,9 +1,52 @@
-import { SiteHeader, SiteFooter, L } from "../SiteChrome";
+import { L, SiteFooter, SiteHeader } from "../SiteChrome";
+import { ProductCatalog } from "./ProductCatalog";
+import { ProductsMotion } from "./ProductsMotion";
 
-const groups = [
-  ["radios","Two-Way Radios","对讲机整机","Portable, mobile and professional radios for commercial, industrial and public-safety communication.","便携式、车载及专业对讲机，适用于商业、工业和公共安全通信。","/products/radios/image1.png"],
-  ["audio","Audio Accessories","音频配件","Earpieces, speaker microphones, PTT controls and acoustic-tube solutions.","耳机、扬声器麦克风、PTT 按键及透明空气导管方案。","/products/headsets/image1.png"],
-  ["antennas","Antennas","天线产品","Handheld, telescopic, flexible and vehicle antenna systems.","手持、伸缩、柔性及车载天线系统。","/products/antennas/image1.png"],
-  ["accessories","Power & Components","电源与其他配件","Batteries, chargers, programming cables, housings, clips, adapters and replacement parts.","电池、充电器、写频线、外壳、背夹、转接头及替换零件。","/products/accessories/image1.png"],
-];
-export default function ProductsPage(){return <main><SiteHeader active="PRODUCTS"/><section className="subpage-hero"><small>RBT PRODUCT SYSTEM</small><h1><L en="Products for Every Connection." zh="覆盖每一种通信需求。"/></h1><p><L en="A complete wireless communication portfolio—from radios to the components that keep them working." zh="从整机到配件，提供完整的无线通信产品体系。"/></p></section><section className="product-page-grid">{groups.map(([id,en,zh,desc,descZh,img])=><article id={id} key={id}><div><img src={img} alt={en}/></div><small>RBT / {en}</small><h2><L en={en} zh={zh}/></h2><p><L en={desc} zh={descZh}/></p><a href="/contact"><L en="REQUEST PRODUCT DETAILS ↗" zh="索取产品资料 ↗"/></a></article>)}</section><SiteFooter/></main>}
+export default function ProductsPage() {
+  return (
+    <main className="products-page">
+      <ProductsMotion />
+      <SiteHeader active="PRODUCTS" />
+
+      <section className="products-hero">
+        <div className="products-hero-copy">
+          <small className="products-hero-kicker"><L en="RBT PRODUCT SYSTEM · 162 PRODUCTS" zh="瑞博通产品体系 · 162 款产品" /></small>
+          <h1>
+            <L
+              en={<><span className="products-hero-line"><i className="products-hero-word">Products for</i></span><span className="products-hero-line"><i className="products-hero-word accent">Every Connection.</i></span></>}
+              zh={<><span className="products-hero-line"><i className="products-hero-word">连接每一种</i></span><span className="products-hero-line"><i className="products-hero-word accent">通信需求。</i></span></>}
+            />
+          </h1>
+          <p><L en="From complete radios to the smallest replacement component, explore the product range we have built around professional wireless communication." zh="从对讲机整机到细小的替换配件，完整呈现我们围绕专业无线通信积累的产品体系。" /></p>
+          <div className="products-hero-actions">
+            <a href="#catalog"><L en="EXPLORE THE CATALOG" zh="浏览完整目录" /><span aria-hidden="true">↓</span></a>
+            <a href="/contact"><L en="TALK TO OUR TEAM ↗" zh="联系产品顾问 ↗" /></a>
+          </div>
+        </div>
+
+        <div className="products-hero-stage" aria-label="RBT product portfolio">
+          <div className="products-stage-orbit" aria-hidden="true" />
+          <figure className="products-stage-card"><img src="/catalog/p001/1.jpg" alt="RBT AP25 professional two-way radio" /><figcaption>RBT · AP25</figcaption></figure>
+          <figure className="products-stage-card"><img src="/catalog/p015/1.jpg" alt="Baofeng UV-S9 two-way radio" /><figcaption>BAOFENG · UV-S9</figcaption></figure>
+          <figure className="products-stage-card"><img src="/catalog/p037/1.jpg" alt="Professional radio earpiece" /><figcaption>AUDIO · CLS1410</figcaption></figure>
+        </div>
+
+        <div className="products-hero-stats">
+          <div className="products-hero-stat"><strong>162</strong><span><L en="Products" zh="款产品" /></span></div>
+          <div className="products-hero-stat"><strong>45</strong><span><L en="Product lines" zh="个产品类别" /></span></div>
+          <div className="products-hero-stat"><strong>20+</strong><span><L en="Years focused" zh="年行业经验" /></span></div>
+        </div>
+      </section>
+
+      <div className="product-line-marquee" aria-hidden="true">
+        <div>
+          <span>TWO-WAY RADIOS</span><i>·</i><span>EARPIECES</span><i>·</i><span>MICROPHONES</span><i>·</i><span>ANTENNAS</span><i>·</i><span>BATTERIES</span><i>·</i><span>CHARGERS</span><i>·</i><span>PROGRAMMING CABLES</span><i>·</i><span>COMPONENTS</span><i>·</i>
+          <span>TWO-WAY RADIOS</span><i>·</i><span>EARPIECES</span><i>·</i><span>MICROPHONES</span><i>·</i><span>ANTENNAS</span><i>·</i><span>BATTERIES</span><i>·</i><span>CHARGERS</span><i>·</i><span>PROGRAMMING CABLES</span><i>·</i><span>COMPONENTS</span><i>·</i>
+        </div>
+      </div>
+
+      <ProductCatalog />
+      <SiteFooter />
+    </main>
+  );
+}

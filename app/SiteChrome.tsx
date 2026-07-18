@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { LanguageToggle } from "./LanguageToggle";
 
 export function L({ en, zh }: { en: ReactNode; zh: ReactNode }) {
@@ -15,10 +16,10 @@ const links = [
 
 export function SiteHeader({ active = "HOME" }: { active?: string }) {
   return <header className="site-header site-header-pages">
-    <a className="brand" href="/" aria-label="瑞博通首页">
+    <Link className="brand" href="/" aria-label="瑞博通首页">
       <span className="brand-logo-wrap"><img className="brand-logo" src="/rbt-logo.png" alt="RBT 瑞博通" /></span>
       <span><b>瑞博通</b><small>RUIBOTONG TRADING</small></span>
-    </a>
+    </Link>
     <nav className="main-nav" aria-label="Primary navigation">
       {links.map(([href, en, zh]) => <a key={href} href={href} className={active === en ? "active" : ""}><L en={en} zh={zh} /></a>)}
     </nav>

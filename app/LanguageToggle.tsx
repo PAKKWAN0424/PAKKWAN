@@ -9,9 +9,10 @@ export function LanguageToggle() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("rbt-language") === "zh" ? "zh" : "en";
-    setLanguage(saved);
     document.documentElement.dataset.language = saved;
     document.documentElement.lang = saved === "zh" ? "zh-CN" : "en";
+    const frame = window.requestAnimationFrame(() => setLanguage(saved));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const selectLanguage = (next: Language) => {

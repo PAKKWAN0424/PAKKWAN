@@ -40,3 +40,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Local archive collected from the previous company website
+/老网站产品素材_2026-07-18/
