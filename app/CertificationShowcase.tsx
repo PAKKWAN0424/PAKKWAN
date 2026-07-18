@@ -31,8 +31,11 @@ export function CertificationShowcase() {
       frame = 0;
       if (!root.current) return;
       const rect = root.current.getBoundingClientRect();
-      const start = window.innerHeight * .9375;
-      const end = window.innerHeight * -.3575;
+      // Complete the turn while the showcase is still comfortably visible.
+      // Using a negative end point made the user scroll past the panel before
+      // the reverse face could settle at 180 degrees.
+      const start = window.innerHeight * .92;
+      const end = window.innerHeight * .32;
       setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
     };
     const onScroll = () => {
