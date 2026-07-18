@@ -34,8 +34,8 @@ export function CertificationShowcase() {
       // Complete the turn while the showcase is still comfortably visible.
       // Using a negative end point made the user scroll past the panel before
       // the reverse face could settle at 180 degrees.
-      const start = window.innerHeight * .92;
-      const end = window.innerHeight * .32;
+      const start = window.innerHeight * .05;
+      const end = window.innerHeight * -.45;
       setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
     };
     const onScroll = () => {
@@ -64,8 +64,9 @@ export function CertificationShowcase() {
   const ordered = [certificates[previous], certificates[center], certificates[next]];
 
   return (
-    <div className="cert-showcase" ref={root} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="cert-scene" style={{ transform: `rotateX(${progress * 180}deg)` }}>
+    <div className="cert-reveal-track" ref={root}>
+      <div className="cert-showcase" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="cert-scene" style={{ transform: `rotateX(${progress * 180}deg)` }}>
         <div className="cert-face cert-overview">
           <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
           <span>SCROLL TO REVEAL CERTIFICATES</span>
@@ -76,10 +77,11 @@ export function CertificationShowcase() {
             <div><small>{cert.type}</small><strong>{cert.title}</strong></div>
           </article>)}
         </div>
-      </div>
-      <div className="cert-side-controls" style={{ opacity: Math.max(0, (progress - .72) / .28), pointerEvents: progress > .78 ? "auto" : "none" }}>
-        <button type="button" aria-label="Previous certificate" onClick={() => setCenter(previous)}>←</button>
-        <button type="button" aria-label="Next certificate" onClick={() => setCenter(next)}>→</button>
+        </div>
+        <div className="cert-side-controls" style={{ opacity: Math.max(0, (progress - .72) / .28), pointerEvents: progress > .78 ? "auto" : "none" }}>
+          <button type="button" aria-label="Previous certificate" onClick={() => setCenter(previous)}>←</button>
+          <button type="button" aria-label="Next certificate" onClick={() => setCenter(next)}>→</button>
+        </div>
       </div>
     </div>
   );
