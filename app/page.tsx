@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProductCarousel } from "./ProductCarousel";
 import { CertificationShowcase } from "./CertificationShowcase";
+import { MotionDirector } from "./MotionDirector";
 
 export const metadata: Metadata = {
   title: "瑞博通贸易有限公司｜无线通信设备与配件",
@@ -53,6 +54,7 @@ function ImageSlot({ label, ratio = "16:9", dark = false }: { label: string; rat
 export default function Home() {
   return (
     <main>
+      <MotionDirector />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="瑞博通首页">
           <span className="brand-logo-wrap"><img className="brand-logo" src="/rbt-logo.png" alt="RBT 瑞博通" /></span>
@@ -67,7 +69,7 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
-          <h1>Reliable Connections.<br />Every Time.</h1>
+          <h1><span className="hero-title-mask"><span className="hero-title-line">Reliable Connections.</span></span><span className="hero-title-mask"><span className="hero-title-line">Every Time.</span></span></h1>
           <p className="hero-lead">Professional wireless communication equipment and accessories.<br />R&amp;D · Manufacturing · Sales · Channel Services</p>
           <div className="hero-actions"><a className="button primary" href="#business">Explore Products</a><a className="button ghost" href="#about">About RBT</a></div>
         </div>
