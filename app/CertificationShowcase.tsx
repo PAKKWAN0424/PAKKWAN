@@ -26,28 +26,16 @@ export function CertificationShowcase() {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!root.current) return;
-      const rect = root.current.getBoundingClientRect();
-      // Trigger a complete transition instead of binding every degree to the
-      // scrollbar. This prevents the 3D scene from being left edge-on at 90°.
-      setProgress((current) => {
-        const trigger = window.innerHeight * (current === 1 ? .22 : .08);
-        return rect.top <= trigger ? 1 : 0;
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    if (!root.current) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) timer = window.setTimeout(() => setProgress(1), 1100);
+    }, { threshold: .52 });
+    observer.observe(root.current);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer.disconnect();
     };
   }, []);
 
@@ -69,7 +57,7 @@ export function CertificationShowcase() {
         <div className="cert-scene">
         <div className="cert-face cert-overview">
           <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
-          <span>SCROLL TO REVEAL CERTIFICATES</span>
+          <span>RBT QUALITY MANAGEMENT SYSTEM</span>
         </div>
         <div className="cert-face cert-trio" aria-live="polite">
           {ordered.map((cert, index) => <article className={`cert-card cert-card-${index + 1}`} key={cert.src}>
@@ -82,6 +70,7 @@ export function CertificationShowcase() {
           <button type="button" aria-label="Previous certificate" onClick={() => setCenter(previous)}>←</button>
           <button type="button" aria-label="Next certificate" onClick={() => setCenter(next)}>→</button>
         </div>
+        <button className="cert-flip-toggle" type="button" onClick={() => setProgress((current) => current === 1 ? 0 : 1)}>{progress === 1 ? "VIEW PRODUCT SYSTEM" : "VIEW CERTIFICATES"}</button>
       </div>
     </div>
   );
