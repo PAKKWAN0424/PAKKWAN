@@ -57,7 +57,7 @@ export function CertificationShowcase() {
         <div className="cert-scene">
         <div className="cert-face cert-overview">
           <img src="/certifications/quality-system.jpg" alt="RBT quality management system and product range" />
-          <span>RBT QUALITY MANAGEMENT SYSTEM</span>
+          <span className="cert-overview-label"><span data-lang-en>RBT QUALITY MANAGEMENT SYSTEM</span><span data-lang-zh>瑞博通质量管理体系</span></span>
         </div>
         <div className="cert-face cert-trio" aria-live="polite">
           {ordered.map((cert, index) => <article className={`cert-card cert-card-${index + 1}`} key={cert.src}>
@@ -70,7 +70,7 @@ export function CertificationShowcase() {
           <button type="button" aria-label="Previous certificate" onClick={() => setCenter(previous)}>←</button>
           <button type="button" aria-label="Next certificate" onClick={() => setCenter(next)}>→</button>
         </div>
-        <button className="cert-flip-toggle" type="button" onClick={() => setProgress((current) => current === 1 ? 0 : 1)}>{progress === 1 ? "VIEW PRODUCT SYSTEM" : "VIEW CERTIFICATES"}</button>
+        <button className="cert-flip-toggle" type="button" onClick={() => setProgress((current) => current === 1 ? 0 : 1)}>{progress === 1 ? <><span data-lang-en>VIEW PRODUCT SYSTEM</span><span data-lang-zh>查看产品体系</span></> : <><span data-lang-en>VIEW CERTIFICATES</span><span data-lang-zh>查看认证证书</span></>}</button>
       </div>
     </div>
   );
