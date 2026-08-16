@@ -115,7 +115,7 @@ h1 { font-size:clamp(58px,6.6vw,120px); line-height:.98; letter-spacing:-.065em;
 .cert-flip-toggle:hover { background:var(--blue); transform:translateX(-50%) translateY(-2px); }
 @media (max-width:900px) { .cert-scene { min-height:560px; }.cert-trio { padding:36px 24px; gap:12px; }.cert-card { height:430px; }.cert-card-1,.cert-card-3 { transform:scale(.84); }.cert-card-2 { transform:scale(1.03); } }
 @media (max-width:650px) { .certifications { padding-inline:14px; }.cert-scene { min-height:470px; }.cert-face { border-radius:26px; }.cert-overview { padding:12px; }.cert-overview img { border-radius:18px; }.cert-trio { padding:26px 10px; gap:6px; }.cert-card { height:370px; border-radius:18px; }.cert-card img { padding:8px 6px 62px; }.cert-card>div { left:6px; right:6px; bottom:6px; padding:9px; display:grid; }.cert-card small { font-size:6px; }.cert-card strong { font-size:10px; }.cert-card-1,.cert-card-3 { filter:blur(1px) saturate(.7); transform:scale(.78); }.cert-card-2 { transform:scale(1.04); }.cert-overview span { bottom:28px; font-size:7px; }.cert-side-controls { inset-inline:7px; }.cert-side-controls button { width:40px; height:40px; }.cert-flip-toggle { bottom:10px; font-size:7px; } }
-@media (prefers-reduced-motion:reduce) { .cert-scene { transition:none; }.cert-showcase .cert-scene { transform:rotateX(180deg); } }
+@media (prefers-reduced-motion:reduce) { .cert-scene { transition:none; }.carousel-progress span { animation:none; } }
 
 /* Creative-agency motion system */
 .hero-title-mask { display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }.hero-title-line { display:block; transform-origin:left center; will-change:transform; }
