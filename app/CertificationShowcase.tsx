@@ -26,6 +26,15 @@ export function CertificationShowcase() {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (!root.current) return;
@@ -33,14 +42,14 @@ export function CertificationShowcase() {
     const observer = new IntersectionObserver(([entry]) => {
       window.clearTimeout(timer);
       setInView(entry.isIntersecting);
-      if (entry.isIntersecting && entry.intersectionRatio >= .36) timer = window.setTimeout(() => setProgress(1), 1100);
+      if (!reduceMotion && entry.isIntersecting && entry.intersectionRatio >= .36) timer = window.setTimeout(() => setProgress(1), 1100);
     }, { threshold: [0, .12, .36, .52] });
     observer.observe(root.current);
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
     const syncVisibility = () => setPageVisible(!document.hidden);
@@ -50,12 +59,12 @@ export function CertificationShowcase() {
   }, []);
 
   useEffect(() => {
-    if (progress < .98 || paused || !inView || !pageVisible) return;
+    if (reduceMotion || progress < .98 || paused || !inView || !pageVisible) return;
     const timer = window.setInterval(() => {
       setCenter((current) => (current + 1) % certificates.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [inView, pageVisible, progress, paused]);
+  }, [inView, pageVisible, progress, paused, reduceMotion]);
 
   const previous = (center - 1 + certificates.length) % certificates.length;
   const next = (center + 1) % certificates.length;
