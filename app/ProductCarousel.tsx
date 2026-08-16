@@ -8,7 +8,16 @@ export function ProductCarousel({ images, label }: { images: string[]; label: st
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const total = images.length + 1;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const element = root.current;
@@ -26,10 +35,10 @@ export function ProductCarousel({ images, label }: { images: string[]; label: st
   }, []);
 
   useEffect(() => {
-    if (paused || !inView || !pageVisible || total < 2) return;
+    if (reduceMotion || paused || !inView || !pageVisible || total < 2) return;
     const timer = window.setInterval(() => setActive((value) => (value + 1) % total), 3200);
     return () => window.clearInterval(timer);
-  }, [inView, pageVisible, paused, total]);
+  }, [inView, pageVisible, paused, reduceMotion, total]);
 
   const visibleImageIndexes = useMemo(() => {
     const normalize = (value: number) => (value + total) % total;
