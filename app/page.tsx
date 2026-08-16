@@ -130,7 +130,9 @@ export default function Home() {
         </div>
         <div className="contact-form-wrap">
           <div className="contact-form-title"><small>RBT / RUIBOTONG</small><h2><L en="Contact Us" zh="联系我们" /></h2><p><L en="Tell us what products or solutions you need. We will get back to you as soon as possible." zh="请告诉我们您需要的产品或方案，我们会尽快与您联系。" /></p></div>
-          <form className="contact-form" action="mailto:rbtradio@outlook.com" method="post" encType="text/plain">
+          <form className="contact-form" action="https://formsubmit.co/rbtradio@outlook.com" method="post">
+        <input type="hidden" name="_subject" value="New RBT website inquiry" />
+        <input type="hidden" name="_template" value="table" />
             <label><span><L en="Company Name" zh="公司名称" /></span><input type="text" name="company" autoComplete="organization" /></label>
             <label><span>* <L en="Email" zh="邮箱" /></span><input type="email" name="email" autoComplete="email" required /></label>
             <label><span>* <L en="Phone" zh="电话" /></span><input type="tel" name="phone" autoComplete="tel" required /></label>
